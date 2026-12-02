@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hindsight Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <span class="brand">Hindsight<span>Chat</span></span>
+          <button class="btn primary" id="new-chat-btn" type="button">+ New chat</button>
+        </div>
+
+        <nav class="chat-list" id="chat-list" aria-label="Conversations"></nav>
+
+        <div class="sidebar-foot">
+          <button class="btn ghost" id="settings-btn" type="button">⚙ Settings</button>
+          <div class="status" id="key-status" title="API key status">
+            <span class="dot" id="key-dot"></span>
+            <span id="key-text">No key</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn" id="menu-btn" type="button" aria-label="Toggle sidebar">☰</button>
+          <h1 id="chat-title">New chat</h1>
+          <span class="badge" id="model-badge">—</span>
+        </header>
+
+        <div class="messages" id="messages">
+          <div class="empty" id="empty-state">
+            <div class="empty-inner">
+              <h2>Start a conversation</h2>
+              <p>Type a message below. Chats are saved as JSON on the server.</p>
+              <button class="btn primary" id="empty-settings-btn" type="button">Configure API key</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="Send a message…"
+            aria-label="Message"
+          ></textarea>
+          <button class="send" id="send-btn" type="submit">Send</button>
+          <button class="send stop" id="stop-btn" type="button" hidden>Stop</button>
+        </form>
+        <p class="hint">Enter to send · Shift+Enter for a new line</p>
+      </main>
+    </div>
+
+    <dialog id="settings-dialog" class="modal">
+      <form method="dialog" id="settings-form">
+        <header class="modal-head">
+          <h2>Settings</h2>
+          <button class="icon-btn" value="cancel" type="submit" aria-label="Close">✕</button>
+        </header>
+
+        <div class="field">
+          <label for="base-url">API base URL</label>
+          <input id="base-url" name="baseUrl" type="url" spellcheck="false" />
+          <small>OpenAI-compatible root, e.g. <code>https://opencode.ai/zen/go/v1</code></small>
+        </div>
+
+        <div class="field">
+          <label for="api-key">API key</label>
+          <div class="key-row">
+            <input
+              id="api-key"
+              name="apiKey"
+              type="password"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="sk-…"
+            />
+            <button class="btn ghost small" id="toggle-key" type="button">Show</button>
+          </div>
+          <small id="key-help"
+            >Stored server-side in <code>data/settings.json</code> (gitignored). Never committed.</small
+          >
+        </div>
+
+        <div class="field">
+          <label for="model">Model</label>
+          <input id="model" name="model" list="model-options" spellcheck="false" />
+          <datalist id="model-options"></datalist>
+          <small id="model-help">Pick from the list or type any model id.</small>
+        </div>
+
+        <div class="field">
+          <label for="system-prompt">System prompt <span class="muted">(optional)</span></label>
+          <textarea id="system-prompt" name="systemPrompt" rows="3" placeholder="You are a helpful assistant."></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="temperature">Temperature</label>
+            <input id="temperature" name="temperature" type="number" min="0" max="2" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="max-tokens">Max tokens</label>
+            <input id="max-tokens" name="maxTokens" type="number" min="256" max="32000" step="1" />
+          </div>
+        </div>
+
+        <p class="modal-error" id="settings-error" hidden></p>
+
+        <footer class="modal-foot">
+          <button class="btn ghost" id="reload-models" type="button">Reload models</button>
+          <div class="spacer"></div>
+          <button class="btn" value="cancel" type="submit">Cancel</button>
+          <button class="btn primary" id="save-settings" value="save" type="submit">Save</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

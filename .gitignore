@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# local chat history + saved settings (contains your API key) — never commit
+data/
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# editor & OS noise
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
